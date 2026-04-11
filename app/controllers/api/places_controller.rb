@@ -14,8 +14,9 @@ module Api
 
       lat = Float(params.require(:lat))
       lng = Float(params.require(:lng))
-      radius = params[:radius_m].presence&.to_i || 1500
-      radius = radius.clamp(100, 10_000)
+      radius_m = params[:radius_m]
+      radius = radius_m.nil? ? 1000 : radius_m.to_i
+      radius = radius.clamp(0, 1500)
 
       result = PlacesSearchService.new(api_key: key).nearby(
         latitude: lat,

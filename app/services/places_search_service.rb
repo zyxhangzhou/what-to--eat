@@ -21,13 +21,17 @@ class PlacesSearchService
   end
 
   def nearby(latitude:, longitude:, radius_meters:)
+    # UI 允许 0m；Places API 的圆半径需为正，0 按 1m 请求（尽量贴近）
+    r = radius_meters.to_f.clamp(0.0, 1500.0)
+    api_radius = r < 1.0 ? 1.0 : r
+
     body = {
       includedTypes: ["restaurant"],
       maxResultCount: 20,
       locationRestriction: {
         circle: {
           center: { latitude: latitude, longitude: longitude },
-          radius: radius_meters.to_f.clamp(100.0, 50_000.0)
+          radius: api_radius
         }
       }
     }
