@@ -28,6 +28,9 @@
 /db/*.sqlite3
 /db/*.sqlite3-*
 
+# 产品原型图（本地参考，不纳入版本库）
+/prod-pic/
+
 # --- Secrets（切勿提交）---
 /config/master.key
 /config/credentials/*.key

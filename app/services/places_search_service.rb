@@ -26,7 +26,7 @@ class PlacesSearchService
     api_radius = r < 1.0 ? 1.0 : r
 
     body = {
-      includedTypes: ["restaurant"],
+      includedTypes: [ "restaurant" ],
       maxResultCount: 20,
       locationRestriction: {
         circle: {
