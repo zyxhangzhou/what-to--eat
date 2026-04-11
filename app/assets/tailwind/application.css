@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Tailwind v4：必须声明扫描路径，否则视图里的 class 不会打进 CSS（页面会像无样式 HTML） */
+@source "../../views/**/*.html.erb";
+@source "../../javascript/**/*.js";
+@source "../../helpers/**/*.rb";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+/* 无图片：纯 CSS 背景光晕 */
+.page-bg {
+  background-color: #020617;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgb(16 185 129 / 0.22), transparent 55%),
+    radial-gradient(ellipse 90% 60% at 100% 0%, rgb(139 92 246 / 0.12), transparent 50%),
+    radial-gradient(ellipse 70% 50% at 0% 100%, rgb(245 158 11 / 0.06), transparent 45%);
+  background-attachment: fixed;
+}
