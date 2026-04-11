@@ -1,7 +1,10 @@
 # See https://help.github.com/articles/ignoring-files
 
+# --- Ruby / Bundler ---
 /.bundle/
 /vendor/bundle
+*.rbc
+# --- Rails ---
 /log/*
 /tmp/*
 !/log/.keep
@@ -9,26 +12,66 @@
 /tmp/pids/*
 !/tmp/pids/.keep
 
+# Active Storage & cache (local uploads / Solid Queue 等可能落盘)
 /storage/*
 !/storage/.keep
 
+# Propshaft 生产预编译输出（一般不应进仓库）
 /public/assets
-/node_modules
 
-# Local DB (optional: remove these lines if you want to commit dev DB)
+# Tailwind 编译结果：当前仓库选择提交 tailwind.css 便于克隆即跑；
+# 若改为仅 CI/部署时 build，可改为忽略 builds 内文件并保留 .keep：
+# /app/assets/builds/*
+# !/app/assets/builds/.keep
+
+# 本地数据库（若希望团队共享开发库可删掉下面两行）
 /db/*.sqlite3
 /db/*.sqlite3-*
 
-# Secrets — never commit
+# --- Secrets（切勿提交）---
 /config/master.key
 /config/credentials/*.key
 /.env
 /.env.*
 !.env.example
 
-# IDE / OS
+# 本地覆盖配置（若有）
+/config/database.local.yml
+/config/*.local.yml
+
+# --- 测试 / 覆盖率 ---
+/coverage/
+/spec/examples.txt
+/test/reports/
+.rspec_status
+
+# --- 调试 ---
+.byebug_history
+
+# --- 前端（将来若加 yarn/npm）---
+/node_modules
+/yarn-error.log
+/yarn-debug.log*
+npm-debug.log*
+
+# --- 静态分析 / 文档缓存 ---
+.rubocop_cache/
+brakeman-output.*
+/doc/
+
+# --- IDE / 编辑器 ---
 /.idea/
 /.vscode/
-.DS_Store
 *.swp
+*.swo
 *~
+.project
+.settings/
+
+# --- 环境工具 ---
+.envrc
+
+# --- 操作系统 ---
+.DS_Store
+Thumbs.db
+Desktop.ini
